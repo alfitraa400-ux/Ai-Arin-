@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Arin Server</string>
+    <string name="subtitle_companion">Server API Lokal &amp; Gudang 100GB</string>
+    <string name="notice_firebase_placeholder">Server Lokal Aktif: API HTTP berjalan di perangkat; endpoint /chat memakai GEMINI_API_KEY dari Secrets Panel jika dikonfigurasi.</string>
+    <string name="auth_welcome_title">Selamat Datang di Ai Arin</string>
+    <string name="auth_welcome_subtitle">Pilih profil atau buat akun baru agar memori dan percakapanmu tersimpan terpisah dan aman.</string>
+    <string name="auth_name_label">Nama Pengguna</string>
+    <string name="auth_pin_label">PIN Keamanan (Opsional)</string>
+    <string name="auth_create_button">Buat Profil &amp; Masuk</string>
+    <string name="auth_login_button">Masuk</string>
+    <string name="chat_input_hint">Tulis pesan untuk Arin…</string>
+    <string name="cd_send_message">Kirim pesan</string>
+    <string name="cd_mic_button">Bicara lewat mikrofon</string>
+    <string name="cd_stop_mic">Hentikan mikrofon</string>
+    <string name="cd_settings">Pengaturan Arin</string>
+    <string name="cd_memory">Memori Arin</string>
+    <string name="cd_brain">100 Core Brain</string>
+    <string name="cd_replay_voice">Putar suara Arin</string>
+    <string name="cd_stop_voice">Hentikan suara Arin</string>
+    <string name="mic_permission_title">Izin Mikrofon untuk Arin</string>
+    <string name="mic_permission_body">Boleh aku minta izin akses mikrofon perangkatmu supaya aku bisa mendengarkan suaramu dan mengubahnya menjadi teks?</string>
+    <string name="mic_permission_allow">Izinkan Mikrofon</string>
+    <string name="mic_permission_cancel">Nanti Saja</string>
+    <string name="thinking_status">Arin sedang berpikir…</string>
+    <string name="listening_status">Arin mendengarkan suaramu…</string>
+    <string name="speaking_status">Arin sedang berbicara…</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer soft cyan aura ring inside safe zone -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,23 A31,31 0 1,1 53.99,23 Z"
+        android:strokeWidth="2.5"
+        android:strokeColor="#5EEAD4" />
+    <!-- Friendly rounded AI companion head silhouette -->
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M54,30 C67,30 76,39 76,51.5 C76,64 67,73 54,73 C41,73 32,64 32,51.5 C32,39 41,30 54,30 Z" />
+    <!-- Inner screen visor -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M54,39 C62.5,39 68.5,44.2 68.5,51.5 C68.5,58.8 62.5,64 54,64 C45.5,64 39.5,58.8 39.5,51.5 C39.5,44.2 45.5,39 54,39 Z" />
+    <!-- Left bright eye -->
+    <path
+        android:fillColor="#5EEAD4"
+        android:pathData="M47,47.5 C48.9,47.5 50.2,49 50.2,51 C50.2,53 48.9,54.5 47,54.5 C45.1,54.5 43.8,53 43.8,51 C43.8,49 45.1,47.5 47,47.5 Z" />
+    <!-- Right bright eye -->
+    <path
+        android:fillColor="#5EEAD4"
+        android:pathData="M61,47.5 C62.9,47.5 64.2,49 64.2,51 C64.2,53 62.9,54.5 61,54.5 C59.1,54.5 57.8,53 57.8,51 C57.8,49 59.1,47.5 61,47.5 Z" />
+    <!-- Warm smile curve -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M49.5,57.2 Q54,60.8 58.5,57.2"
+        android:strokeWidth="2.2"
+        android:strokeColor="#FB7185"
+        android:strokeLineCap="round" />
+    <!-- Top star spark accent -->
+    <path
+        android:fillColor="#FB7185"
+        android:pathData="M54,19 L55.8,24.2 L61,26 L55.8,27.8 L54,33 L52.2,27.8 L47,26 L52.2,24.2 Z" />
+</vector>

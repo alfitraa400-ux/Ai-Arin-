@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI Arin — Asisten Pribadi &amp; Dunia Virtual</title>
+  <meta name="description" content="AI Arin versi Web App (PWA): chat AI, avatar animasi, suara pahlawan fantasi modern, memori cloud, Dunia Arin, Kehidupan Virtual, backup terenkripsi, dan sinkronisasi Firebase." />
+  <meta name="theme-color" content="#091022" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AI Arin" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Offline & Install Banners -->
+    <div id="offlineBanner" class="banner banner-offline hidden" role="status">
+      Tidak ada koneksi internet. Silakan periksa jaringan Anda.
+    </div>
+    <div id="installBanner" class="banner banner-install hidden">
+      <span>Pasang AI Arin di layar utama HP agar terasa seperti aplikasi asli.</span>
+      <div class="banner-actions">
+        <button id="installBtn" class="btn btn-primary btn-sm" type="button">Pasang</button>
+        <button id="dismissInstallBtn" class="btn btn-ghost btn-sm" type="button" aria-label="Tutup">Tutup</button>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <img src="/icons/icon-192.png" alt="Avatar AI Arin" class="brand-avatar" />
+        <div class="brand-text">
+          <h1>AI Arin</h1>
+          <p id="headerStatus" class="subtle">Menyiapkan sistem...</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="syncQuickBtn" class="icon-btn" type="button" title="Sinkronisasi Cloud" aria-label="Sinkronisasi Cloud">
+          <span class="sync-dot" id="syncDot"></span>
+          <span class="icon-label" id="syncBtnLabel">Sinkron</span>
+        </button>
+        <button id="openAccountBtn" class="icon-btn" type="button" title="Akun, Suara & Backup" aria-label="Akun, Suara & Backup">
+          <span id="accountBadge">⚙️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="workspace">
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <button class="nav-item active" data-tab="chat" type="button"><span class="nav-icon">💬</span><span>Chat</span></button>
+        <button class="nav-item" data-tab="avatar" type="button"><span class="nav-icon">✨</span><span>Avatar</span></button>
+        <button class="nav-item" data-tab="memory" type="button"><span class="nav-icon">🧠</span><span>Memori</span></button>
+        <button class="nav-item" data-tab="world" type="button"><span class="nav-icon">🌍</span><span>Dunia</span></button>
+        <button class="nav-item" data-tab="life" type="button"><span class="nav-icon">💖</span><span>Hidup</span></button>
+        <button class="nav-item" data-tab="settings" type="button"><span class="nav-icon">🛡️</span><span>Backup</span></button>
+      </nav>
+
+      <main class="content">
+        <!-- TAB: CHAT -->
+        <section id="tab-chat" class="tab-panel active">
+          <div class="chat-status-strip">
+            <span id="chatLifeChip" class="pill">😊 Senang • Energi 84%</span>
+            <span id="chatWorldChip" class="pill">🌍 Lembah Arin • Hari 1</span>
+            <span id="chatMoodChip" class="pill">🎙️ Membantu</span>
+          </div>
+          <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+          <form id="chatForm" class="chat-composer" autocomplete="off">
+            <button id="micBtn" class="composer-icon-btn" type="button" title="Bicara ke Arin" aria-label="Bicara ke Arin">🎤</button>
+            <textarea id="chatInput" rows="1" placeholder="Tulis pesan untuk AI Arin..." enterkeyhint="send"></textarea>
+            <button id="sendBtn" class="btn btn-primary composer-send-btn" type="submit" aria-label="Kirim pesan">Kirim</button>
+          </form>
+        </section>
+
+        <!-- TAB: AVATAR & SUARA -->
+        <section id="tab-avatar" class="tab-panel">
+          <div class="avatar-stage card">
+            <canvas id="avatarCanvas" width="420" height="460" aria-label="Avatar animasi AI Arin"></canvas>
+            <div class="avatar-overlay">
+              <div id="avatarExpressionBadge" class="pill pill-glow">😊 Senang • Siap Menemani</div>
+              <p id="avatarSpeechCaption" class="avatar-caption">“Halo, aku Arin. Ketuk tombol Bicara atau uji ekspresi suaraku di bawah ini.”</p>
+            </div>
+          </div>
+          <div class="avatar-controls card">
+            <div class="row-between">
+              <button id="avatarTalkBtn" class="btn btn-primary" type="button">🎤 Ajak Bicara</button>
+              <button id="avatarStopBtn" class="btn btn-ghost" type="button">⏹️ Hentikan</button>
+            </div>
+            <label class="field-label" for="voiceProfileSelect">Karakter Vokal Orisinal (Pahlawan Fantasi Modern)</label>
+            <select id="voiceProfileSelect" class="input">
+              <option value="Sulafat">Sulafat — Hangat &amp; Elegan</option>
+              <option value="Vindemiatrix">Vindemiatrix — Lembut &amp; Tenang</option>
+              <option value="Aoede">Aoede — Natural &amp; Mengalir</option>
+              <option value="Leda">Leda — Muda &amp; Ceria</option>
+            </select>
+            <p class="subtle small-note">7 Ekspresi Suara Alami (ketuk untuk mendengar):</p>
+            <div id="voiceMoodGrid" class="chip-grid"></div>
+          </div>
+        </section>
+
+        <!-- TAB: MEMORI -->
+        <section id="tab-memory" class="tab-panel">
+          <div class="card">
+            <div class="row-between">
+              <h2>Memori AI Arin</h2>
+              <span id="memoryCountBadge" class="pill">0 item</span>
+            </div>
+            <form id="memoryForm" class="stack-sm">
+              <input id="memoryCategory" class="input" placeholder="Kategori (mis. Preferensi, Tujuan, Catatan)" maxlength="80" />
+              <input id="memoryTitle" class="input" placeholder="Judul singkat memori" maxlength="160" required />
+              <textarea id="memoryContent" class="input" rows="2" placeholder="Isi memori yang ingin diingat Arin..." maxlength="2000" required></textarea>
+              <button class="btn btn-primary" type="submit">Simpan Memori</button>
+            </form>
+          </div>
+          <div class="card">
+            <input id="memorySearch" class="input" type="search" placeholder="Cari memori tersimpan..." />
+            <div id="memoryList" class="item-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB: DUNIA ARIN -->
+        <section id="tab-world" class="tab-panel">
+          <div class="card">
+            <div class="row-between">
+              <div>
+                <h2 id="worldNameTitle">Lembah Arin</h2>
+                <p id="worldSummaryText" class="subtle">Hari 1 • Musim Semi • Cerah</p>
+              </div>
+              <span id="worldTechBadge" class="pill pill-glow">Lv. 1</span>
+            </div>
+            <canvas id="worldMapCanvas" width="420" height="250" class="world-map" aria-label="Peta Dunia Arin"></canvas>
+            <div class="stats-mini-grid">
+              <div class="mini-stat"><span class="mini-label">Emas</span><strong id="worldGoldStat">120</strong></div>
+              <div class="mini-stat"><span class="mini-label">Lokasi</span><strong id="worldLocStat">0</strong></div>
+              <div class="mini-stat"><span class="mini-label">Penduduk</span><strong id="worldNpcStat">0</strong></div>
+              <div class="mini-stat"><span class="mini-label">Misi</span><strong id="worldQuestStat">0</strong></div>
+            </div>
+            <div class="chip-grid">
+              <button id="worldNextDayBtn" class="btn btn-primary btn-sm" type="button">⏩ Lanjut 1 Hari</button>
+              <button id="worldAddLocBtn" class="btn btn-secondary btn-sm" type="button">🗺️ Bangun Lokasi</button>
+              <button id="worldAddNpcBtn" class="btn btn-secondary btn-sm" type="button">👤 Penduduk Baru</button>
+              <button id="worldAddQuestBtn" class="btn btn-secondary btn-sm" type="button">📜 Buat Misi</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Misi &amp; Peristiwa Dunia</h3>
+            <div id="worldQuestList" class="item-list"></div>
+          </div>
+          <div class="card">
+            <h3>Penduduk (NPC)</h3>
+            <div id="worldNpcList" class="item-list"></div>
+          </div>
+          <div class="card">
+            <h3>Riwayat Kejadian Dunia</h3>
+            <div id="worldLogList" class="item-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB: KEHIDUPAN VIRTUAL -->
+        <section id="tab-life" class="tab-panel">
+          <div class="card">
+            <div class="row-between">
+              <div>
+                <h2>Kehidupan Virtual Arin</h2>
+                <p id="lifeCycleSubtitle" class="subtle">Siang • Mode Aktif</p>
+              </div>
+              <span id="lifeEmotionBadge" class="pill pill-glow">😊 Senang</span>
+            </div>
+            <p id="lifeExpressionQuote" class="quote-box">“Aku senang bisa mengobrol denganmu.”</p>
+            <div id="lifeMetersGrid" class="meters-grid"></div>
+            <div class="chip-grid">
+              <button class="btn btn-secondary btn-sm" data-care="EAT" type="button">🍱 Makan</button>
+              <button class="btn btn-secondary btn-sm" data-care="DRINK" type="button">💧 Minum</button>
+              <button class="btn btn-secondary btn-sm" data-care="REST" type="button">😴 Istirahat</button>
+              <button class="btn btn-primary btn-sm" data-care="ENCOURAGE" type="button">✨ Semangat</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Pengalaman Positif Tersimpan</h3>
+            <div id="lifeExperienceList" class="item-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB: BACKUP, SINKRONISASI & AKUN GOOGLE -->
+        <section id="tab-settings" class="tab-panel">
+          <div class="card">
+            <h2>Akun Google &amp; Firebase</h2>
+            <p id="authUserText" class="subtle">Belum masuk akun Google (berjalan dalam mode lokal terenkripsi).</p>
+            <p class="small-note subtle">
+              Project: <code>gen-lang-client-0566229334</code><br />
+              Database: <code>ai-studio-android-aiarin-0c37cae1-e405-4341-9946-d402f5969d25</code>
+            </p>
+            <div class="row-wrap">
+              <button id="googleSignInBtn" class="btn btn-primary" type="button">Masuk dengan Google</button>
+              <button id="googleSignOutBtn" class="btn btn-ghost hidden" type="button">Keluar</button>
+            </div>
+            <details class="config-details">
+              <summary>Pengaturan Firebase Web App ID (opsional)</summary>
+              <p class="small-note subtle">Jika Login Google / Firebase AI Web membutuhkan Web App ID dari Firebase Console → Project Settings → Web App, tempel di sini:</p>
+              <input id="webAppIdInput" class="input" placeholder="1:417065522600:web:xxxxxxxx" />
+              <button id="saveWebAppIdBtn" class="btn btn-secondary btn-sm" type="button">Simpan &amp; Muat Ulang</button>
+            </details>
+          </div>
+
+          <div class="card">
+            <h2>Sinkronisasi Dua Arah</h2>
+            <p id="syncStatusText" class="subtle">Status: Siaga</p>
+            <div class="row-wrap">
+              <button id="syncNowBtn" class="btn btn-primary" type="button">Sinkronkan Sekarang</button>
+              <button id="restoreCloudBtn" class="btn btn-secondary" type="button">Pulihkan dari Cloud</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Backup Lokal Terenkripsi (AES-256-GCM)</h2>
+            <p class="subtle small-note">Salinan cadangan dienkripsi dengan WebCrypto AES-256-GCM &amp; dilengkapi checksum SHA-256.</p>
+            <div class="row-wrap">
+              <button id="createBackupBtn" class="btn btn-primary btn-sm" type="button">Buat Backup Sekarang</button>
+              <button id="exportBackupBtn" class="btn btn-secondary btn-sm" type="button">Unduh JSON</button>
+              <label class="btn btn-ghost btn-sm file-label">
+                Impor JSON
+                <input id="importBackupInput" type="file" accept="application/json" hidden />
+              </label>
+            </div>
+            <div id="backupList" class="item-list"></div>
+          </div>
+
+          <div class="card">
+            <h2>Preferensi Suara &amp; Aplikasi</h2>
+            <label class="switch-row">
+              <span>Bicara Otomatis</span>
+              <input id="autoSpeakToggle" type="checkbox" checked />
+            </label>
+            <label class="field-label" for="speechRateRange">Kecepatan Bicara: <span id="speechRateVal">95%</span></label>
+            <input id="speechRateRange" type="range" min="0.7" max="1.35" step="0.05" value="0.95" />
+            <label class="field-label" for="speechPitchRange">Nada Suara: <span id="speechPitchVal">105%</span></label>
+            <input id="speechPitchRange" type="range" min="0.75" max="1.35" step="0.05" value="1.05" />
+            <label class="field-label" for="devNameInput">Nama Pengembang</label>
+            <input id="devNameInput" class="input" value="Alfa" maxlength="80" />
+            <button id="savePrefsBtn" class="btn btn-secondary btn-sm" type="button">Simpan Preferensi</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

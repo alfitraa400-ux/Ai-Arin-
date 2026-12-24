@@ -1,0 +1,10 @@
+Perbaiki koneksi Gemini AI di aplikasi ini agar terhubung dengan benar ke Google AI Studio API Key dengan ketentuan berikut:
+
+1. Gunakan SDK resmi `@google/genai` (bukan endpoint OpenAI-compatible).
+2. Ambil API key dari `process.env.GEMINI_API_KEY` (dari menu Secrets di AI Studio). JANGAN pernah menulis atau menaruh API key secara langsung (hardcode) di dalam kode.
+3. Panggil Gemini API melalui sisi server (backend / API route, misalnya `/api/chat` atau server handler) agar `process.env.GEMINI_API_KEY` terbaca dengan aman dan tidak terekspos di browser/client.
+4. Gunakan model aktif terbaru seperti `gemini-flash-latest` atau `gemini-3.8-flash`.
+5. Tambahkan pengecekan dan penanganan error yang jelas:
+   - Cek apakah `process.env.GEMINI_API_KEY` terbaca (jika kosong/tidak terbaca, tampilkan pesan "GEMINI_API_KEY belum terdeteksi di server" tanpa menampilkan isi kuncinya).
+   - Jika panggilan ke Gemini API gagal, tampilkan status kode dan pesan error aslinya di layar/UI agar mudah didiagnosis.
+6. Pastikan tidak ada kode lama atau variabel environment lain yang bentrok, lalu uji agar tombol kirim/chat berjalan normal.

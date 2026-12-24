@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Google user profile for Arin Server cloud sync.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "Private user email address."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional avatar URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "CloudChatMessage": {
+      "title": "CloudChatMessage",
+      "description": "Backed-up AI Arin conversation message.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "sender": {
+          "type": "string",
+          "enum": ["USER", "ARIN"],
+          "description": "Message author role."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text content."
+        },
+        "expression": {
+          "type": "string",
+          "description": "ArinExpression enum name."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether message is starred as favorite."
+        },
+        "inputSource": {
+          "type": "string",
+          "description": "Optional origin screen such as chat or voice_talk."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "sender", "text", "expression", "favorite", "createdAt", "updatedAt"]
+    },
+    "CloudMemory": {
+      "title": "CloudMemory",
+      "description": "Backed-up user memory item for AI Arin.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "category": {
+          "type": "string",
+          "description": "Memory category label."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short memory title."
+        },
+        "content": {
+          "type": "string",
+          "description": "Memory body text."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "category", "title", "content", "createdAt", "updatedAt"]
+    },
+    "CloudSettings": {
+      "title": "CloudSettings",
+      "description": "Synced character and voice preferences for AI Arin.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "developerName": {
+          "type": "string",
+          "description": "Preferred creator/developer name."
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["DARK", "LIGHT", "SYSTEM"],
+          "description": "App theme mode."
+        },
+        "autoSpeak": {
+          "type": "boolean",
+          "description": "Whether Arin auto-speaks replies."
+        },
+        "speechRate": {
+          "type": "number",
+          "description": "TTS speech rate between 0.5 and 2.0."
+        },
+        "speechPitch": {
+          "type": "number",
+          "description": "TTS speech pitch between 0.5 and 2.0."
+        },
+        "encryptBackups": {
+          "type": "boolean",
+          "description": "Whether local backups are encrypted."
+        },
+        "serverHubSyncEnabled": {
+          "type": "boolean",
+          "description": "Whether server hub sync is enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "developerName",
+        "themeMode",
+        "autoSpeak",
+        "speechRate",
+        "speechPitch",
+        "encryptBackups",
+        "serverHubSyncEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudWorldState": {
+      "title": "CloudWorldState",
+      "description": "Compact serialized snapshot of a user's persistent Dunia Arin virtual world.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "worldName": { "type": "string", "description": "Name of the virtual world." },
+        "worldDay": { "type": "integer", "description": "Current simulated world day." },
+        "techLevel": { "type": "integer", "description": "Current technology era level." },
+        "schemaVersion": { "type": "integer", "description": "Payload schema version." },
+        "payloadJson": { "type": "string", "description": "Compact JSON payload of locations, NPCs, economy, events, and quests." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "worldName", "worldDay", "techLevel", "schemaVersion", "payloadJson", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile document storing Google account metadata."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/CloudChatMessage" },
+      "description": "Owner-only cloud-synced chat messages."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/CloudMemory" },
+      "description": "Owner-only cloud-synced AI memories."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/CloudSettings" },
+      "description": "Owner-only cloud-synced Arin character and voice settings."
+    },
+    "/users/{userId}/world/{worldDocId}": {
+      "schema": { "$ref": "#/entities/CloudWorldState" },
+      "description": "Owner-only persistent Dunia Arin virtual world snapshot."
+    }
+  }
+}

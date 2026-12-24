@@ -1,0 +1,53 @@
+{
+  "name": "AI Arin — Asisten Pribadi & Dunia Virtual",
+  "short_name": "AI Arin",
+  "description": "Asisten AI pribadi Arin dengan suara pahlawan fantasi modern, avatar animasi, memori cloud, Dunia Arin, dan Kehidupan Virtual.",
+  "lang": "id-ID",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#091022",
+  "background_color": "#060b16",
+  "categories": ["productivity", "lifestyle", "entertainment"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Bicara dengan Arin",
+      "short_name": "Avatar",
+      "url": "/?tab=avatar",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Dunia Arin",
+      "short_name": "Dunia",
+      "url": "/?tab=world",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Kehidupan Virtual",
+      "short_name": "Hidup",
+      "url": "/?tab=life",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

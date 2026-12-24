@@ -1,0 +1,6 @@
+{
+  "name": "Arin Server",
+  "description": "Server API lokal, gudang penyimpanan 100GB, kontrol modul otak, backup terenkripsi, dan log sistem Arin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
