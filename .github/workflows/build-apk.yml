@@ -1,4 +1,6 @@
-name: Build APK Arin Serveruses: android-actions/setup-android@v4
+uses: android-actions/setup-android@v4
+  with:
+    packages: 'platform-tools'name: Build APK Arin Serveruses: android-actions/setup-android@v4
         with:
           packages: 'platform-tools'name: Build APK Arin Server
 
