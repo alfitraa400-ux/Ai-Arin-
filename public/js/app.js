@@ -346,7 +346,7 @@ function renderPreferences() {
   $('webAppIdInput').value = getSavedWebAppId();
 }
 
-function buildLocalFallbackReply(userText) {
+function buildLocalFallbackReply(userText, reason = '') {
   const lower = userText.toLowerCase();
   const restPrefix = state.life.isRestMode
     ? 'Aku sedang dalam mode istirahat virtual, tetapi tetap siap menjawabmu ya. '
@@ -363,7 +363,8 @@ function buildLocalFallbackReply(userText) {
   if (/backup|sinkron|simpan/.test(lower)) {
     return `${restPrefix}Semua pesan, memori, Dunia Arin, dan Kehidupan Virtual otomatis disimpan terenkripsi AES-256-GCM di perangkat ini. Masuk Google di tab Backup untuk mengaktifkan sinkronisasi dua arah dengan aplikasi Android AI Arin.`;
   }
-  return `${restPrefix}Aku menerima pesanmu: "${userText}". Saat ini balasan memakai mesin lokal karena koneksi Firebase AI Logic Web belum aktif atau sedang offline — setelah masuk Google & menghubungkan Web App ID di tab Backup, aku bisa menjawab langsung memakai Gemini API.`;
+  const detail = reason ? ` (Detail: ${String(reason).slice(0, 180)})` : '';
+  return `${restPrefix}Aku menerima pesanmu: "${userText}". Saat ini balasan memakai mesin lokal karena koneksi Gemini AI lewat Firebase AI Logic sedang gagal atau offline${detail}.`;
 }
 
 function autoExtractMemory(userText) {
@@ -411,10 +412,13 @@ async function handleSendChat(rawText) {
       sourceTag = res.model;
     } catch (err) {
       console.warn('Online AI fallback to local:', err);
-      replyText = buildLocalFallbackReply(text);
+      replyText = buildLocalFallbackReply(text, err?.message || String(err));
     }
   } else {
-    replyText = buildLocalFallbackReply(text);
+    const why = !navigator.onLine
+      ? 'Perangkat sedang offline'
+      : fbBundle?.aiInitError?.message || 'Firebase AI Logic belum siap';
+    replyText = buildLocalFallbackReply(text, why);
   }
 
   const mood = detectVoiceMood(replyText);

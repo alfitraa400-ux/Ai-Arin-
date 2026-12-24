@@ -25,12 +25,12 @@ export function saveWebAppId(appId) {
 export function buildFirebaseConfig() {
   const savedWebAppId = getSavedWebAppId();
   return {
-    apiKey: 'AIzaSyBS8ia08kPmnbOiQhEf34aAyT7jpHkKOTI',
+    apiKey: 'AIzaSyDyyPhp-0k7edbFKtIcRsBxiH93LrRNG6A',
     authDomain: `${FIREBASE_PROJECT_ID}.firebaseapp.com`,
     projectId: FIREBASE_PROJECT_ID,
     storageBucket: `${FIREBASE_PROJECT_ID}.firebasestorage.app`,
     messagingSenderId: '417065522600',
-    appId: savedWebAppId || '1:417065522600:android:71424121008b780888799d'
+    appId: savedWebAppId || '1:417065522600:web:8ad7ac33f2fe84ca88799d'
   };
 }
 
@@ -67,10 +67,12 @@ export async function loadFirebaseServices() {
 
   let aiMod = null;
   let ai = null;
+  let aiInitError = null;
   try {
     aiMod = await import(`https://www.gstatic.com/firebasejs/${SDK_VERSION}/firebase-ai.js`);
     ai = aiMod.getAI(app, { backend: new aiMod.GoogleAIBackend() });
   } catch (err) {
+    aiInitError = err;
     console.warn('Firebase AI Logic web module unavailable:', err);
   }
 
@@ -79,6 +81,7 @@ export async function loadFirebaseServices() {
     auth,
     db,
     ai,
+    aiInitError,
     authMod,
     fsMod,
     aiMod,
